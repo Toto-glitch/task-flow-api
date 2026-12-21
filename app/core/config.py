@@ -28,7 +28,7 @@ class DatabaseSettings(BaseModel):
     @property
     def url(self) -> str:
         url = PostgresDsn.build(
-            scheme="postgres+asyncpg",
+            scheme="postgresql+asyncpg",
             host=self.host,
             port=self.port,
             path=self.name,
