@@ -16,3 +16,4 @@ This is RESTful API for Task Flow application. It is written in Python using Fas
 | Containerization       | Docker, Docker Compose          |
 | API documentation      | OpenAPI / Swagger UI            |
 | Environment management | uv                              |
+| Settings loading       | Pydantic-settings               |
