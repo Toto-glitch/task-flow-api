@@ -1,6 +1,8 @@
 from fastapi import APIRouter
 
-router = APIRouter(prefix="/api")
+from app.core import settings
+
+router = APIRouter(prefix=settings.api_prefix)
 
 
 @router.get("/health", tags=["Health"])
