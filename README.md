@@ -17,3 +17,15 @@ This is RESTful API for Task Flow application. It is written in Python using Fas
 | API documentation      | OpenAPI / Swagger UI            |
 | Environment management | uv                              |
 | Settings loading       | Pydantic-settings               |
+
+## Running checks, tests and formats
+All commands are run from root directory starting with `uv run`.
+
+To run `ruff`, `ty` checks and `pytest` tests, execute:
+```bash
+uv run bash scripts/check.sh
+```
+To lint and format the code, run:
+```bash
+uv run bash scripts/format.sh
+```
