@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -e
 
-ruff check --fix app
-ruff format app
+ruff check --fix
+ruff format

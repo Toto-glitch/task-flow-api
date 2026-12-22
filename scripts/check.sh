@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
+set -e
 
-ruff check app
-ty check app
+ruff check
+ty check
 python -m pytest -v
