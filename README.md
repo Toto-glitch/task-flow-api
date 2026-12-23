@@ -18,6 +18,19 @@ This is RESTful API for Task Flow application. It is written in Python using Fas
 | Environment management | uv                              |
 | Settings loading       | Pydantic-settings               |
 
+## Local deployment
+Firstly, copy environment variables to .env file and fill them with your values:
+```bash
+cp .env.example .env
+```
+Then run `dev.sh` bash script to prepare the database and to run the development server:
+```bash
+uv run bash scripts/dev.sh
+```
+The API is available at `http://127.0.0.1:8000`.
+
+The automatic interactive docs will be at `http://127.0.0.1:8000/docs`.
+
 ## Running checks, tests and formats
 All commands are run from root directory starting with `uv run`.
 
