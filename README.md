@@ -19,13 +19,22 @@ This is RESTful API for Task Flow application. It is written in Python using Fas
 | Settings loading       | Pydantic-settings               |
 
 ## Local deployment
-Firstly, copy environment variables to .env file and fill them with your values:
+Firstly, clone the repository. Then install the dependencies:
+```bash
+uv sync
+```
+Copy environment variables to .env file and fill them with your values:
 ```bash
 cp .env.example .env
 ```
-Then run `dev.sh` bash script to prepare the database and to run the development server:
+To prepare database, run db container and apply alembic migrations:
 ```bash
-uv run bash scripts/dev.sh
+docker compose up -d
+uv run alembic upgrade head
+```
+Finally use `uvicorn` to run the development server:
+```bash
+uv run uvicorn app.main:app
 ```
 The API is available at `http://127.0.0.1:8000`.
 
