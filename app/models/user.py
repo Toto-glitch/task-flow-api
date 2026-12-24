@@ -7,7 +7,7 @@ from .base import Base
 class User(Base):
     __tablename__ = "users"
 
-    username: Mapped[str] = mapped_column(String(120))
+    username: Mapped[str] = mapped_column(String(120), unique=True)
     email: Mapped[str] = mapped_column(String(320), unique=True)
     hashed_password: Mapped[str] = mapped_column(String(255))
 

@@ -1,8 +1,8 @@
 """add users table
 
-Revision ID: 2fd023efc699
+Revision ID: 49d1e831d97e
 Revises:
-Create Date: 2026-12-24 15:37:25.336446
+Create Date: 2026-12-24 16:15:33.540654
 
 """
 
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision: str = "2fd023efc699"
+revision: str = "49d1e831d97e"
 down_revision: str | Sequence[str] | None = None
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
@@ -40,6 +40,7 @@ def upgrade() -> None:
         ),
         sa.PrimaryKeyConstraint("id", name=op.f("pk_users")),
         sa.UniqueConstraint("email", name=op.f("uq_users_email")),
+        sa.UniqueConstraint("username", name=op.f("uq_users_username")),
     )
     op.create_index(
         "ui_email_lower", "users", [sa.literal_column("lower(email)")], unique=True
