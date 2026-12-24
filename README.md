@@ -29,7 +29,7 @@ cp .env.example .env
 ```
 To prepare database, run db container and apply alembic migrations:
 ```bash
-docker compose up -d
+docker compose up -d --wait
 uv run alembic upgrade head
 ```
 Finally use `uvicorn` to run the development server:
